@@ -1,0 +1,64 @@
+# WARP 自建 Clash 配置（mihomo / Clash Verge Rev 内核适用）
+# 账号: wgcf 自建免费 WARP 账号（2026-12-29 重新注册）
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+
+proxies:
+  - name: WARP-1
+    type: wireguard
+    server: 162.159.192.214
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:830b:a184:f784:9b29:4b91
+    private-key: aFvNrFO8KVLSvM29OW/683DM/Abh/JQR39TOFXDBkUg=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+  - name: WARP-2
+    type: wireguard
+    server: 162.159.192.184
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:830b:a184:f784:9b29:4b91
+    private-key: aFvNrFO8KVLSvM29OW/683DM/Abh/JQR39TOFXDBkUg=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+  - name: WARP-3
+    type: wireguard
+    server: 162.159.192.227
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:830b:a184:f784:9b29:4b91
+    private-key: aFvNrFO8KVLSvM29OW/683DM/Abh/JQR39TOFXDBkUg=
+    public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+    udp: true
+    mtu: 1280
+    remote-dns-resolve: true
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+
+proxy-groups:
+  - name: WARP优选
+    type: fallback
+    proxies:
+      - WARP-1
+      - WARP-2
+      - WARP-3
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,WARP优选
